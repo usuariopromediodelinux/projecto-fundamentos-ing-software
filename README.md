@@ -24,6 +24,30 @@ Toda la arquitectura, base de datos, reglas de negocio e interfaz están documen
 
 ---
 
+## Galería de Vistas (Demo)
+
+| Inicio de Sesión | Tablero Central de Despacho |
+|---|---|
+| ![Inicio de Sesión](docs/screenshots/01_login.png) | ![Despacho](docs/screenshots/02_despacho.png) |
+
+| Ticket Cliente (80mm) | Comanda de Cocina |
+|---|---|
+| ![Ticket Cliente 80mm](docs/screenshots/03_ticket_cliente_80mm.png) | ![Comanda de Cocina](docs/screenshots/04_comanda_cocina.png) |
+
+| Nuevo Pedido Rápido (WhatsApp) | Pantalla de Cocina (KDS) |
+|---|---|
+| ![Nuevo Pedido Rápido](docs/screenshots/05_nuevo_pedido_rapido.png) | ![Cocina KDS](docs/screenshots/06_cocina_kds.png) |
+
+| Repartidores y Entregas | Menú, Zonas y Usuarios |
+|---|---|
+| ![Repartidores](docs/screenshots/07_repartidores.png) | ![Menú y Zonas](docs/screenshots/08_menu_y_zonas.png) |
+
+| Directorio de Clientes | Reportes de Ventas e Historial |
+|---|---|
+| ![Clientes](docs/screenshots/09_clientes.png) | ![Reportes](docs/screenshots/10_reportes.png) |
+
+---
+
 ## Estructura del Proyecto
 
 ```text
