@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedidos Comida — Centro de Despacho</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Pantalla de Inicio de Sesión -->
+  <div id="login-screen" class="login-screen hidden">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-badge">PC</div>
+        <div>
+          <h1>Pedidos Comida</h1>
+          <p>Centro de Despacho y Cocina</p>
+        </div>
+      </div>
+
+      <form id="login-form" class="login-form" autocomplete="on">
+        <div class="form-group">
+          <label for="login-username">Usuario</label>
+          <input id="login-username" name="username" type="text" placeholder="encargado, cocina o admin" required autofocus />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Contraseña</label>
+          <input id="login-password" name="password" type="password" placeholder="Ingresa tu contraseña" required />
+        </div>
+        <div id="login-error" class="form-error hidden"></div>
+        <button id="login-submit" type="submit" class="btn btn-primary btn-block btn-lg">
+          Iniciar Sesión
+        </button>
+      </form>
+
+      <div class="login-demo-box">
+        <div class="demo-title">Accesos de demostración</div>
+        <div class="demo-buttons">
+          <button type="button" class="btn btn-ghost btn-sm" data-demo-user="encargado" data-demo-pass="encargado123">Encargado</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-demo-user="cocina" data-demo-pass="cocina123">Cocina</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-demo-user="admin" data-demo-pass="admin123">Admin</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Aplicación Principal (App Shell estilo Metro) -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Barra Lateral Grafito -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-badge">PC</div>
+        <div class="brand-text">
+          <span class="brand-name">Pedidos Comida</span>
+          <span class="brand-sub">Despacho WhatsApp</span>
+        </div>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav" aria-label="Navegación principal">
+        <button class="nav-item" data-view="despacho" data-roles="ADMIN,ENCARGADO,COCINA">
+          <span class="nav-icon" aria-hidden="true">
+            <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="5" height="5"/><rect x="9" y="2" width="5" height="5"/><rect x="2" y="9" width="5" height="5"/><rect x="9" y="9" width="5" height="5"/></svg>
+          </span>
+          <span class="nav-label">Despacho</span>
+        </button>
+        <button class="nav-item nav-item-accent" data-view="nuevo-pedido" data-roles="ADMIN,ENCARGADO">
+          <span class="nav-icon" aria-hidden="true">
+            <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2.5v11M2.5 8h11"/></svg>
+          </span>
+          <span class="nav-label">Nuevo Pedido Rápido</span>
+        </button>
+        <button class="nav-item" data-view="cocina" data-roles="ADMIN,ENCARGADO,COCINA">
+          <span class="nav-icon" aria-hidden="true">
+            <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="10"/><path d="M2 6.5h12M6 6.5V13"/></svg>
+          </span>
+          <span class="nav-label">Cocina (KDS)</span>
+        </button>
+        <button class="nav-item" data-view="repartidores" data-roles="ADMIN,ENCARGADO">
+          <span class="nav-icon" aria-hidden="true">
+            <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1.5 4.5h8.5v6.5h-8.5zM10 6.5h3l1.5 2v2.5h-4.5"/><circle cx="4.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/></svg>
+          </span>
+          <span class="nav-label">Repartidores</span>
+        </button>
+        <button class="nav-item" data-view="catalogo" data-roles="ADMIN,ENCARGADO">
+          <span class="nav-icon" aria-hidden="true">
+            <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 4h11M2.5 8h11M2.5 12h7"/></svg>
+          </span>
+          <span class="nav-label">Menú y Zonas</span>
+        </button>
+        <button class="nav-item" data-view="clientes" data-roles="ADMIN,ENCARGADO">
+          <span class="nav-icon" aria-hidden="true">
+            <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="5.5" r="2.5"/><path d="M3 13.5c.6-2.5 2.5-3.8 5-3.8s4.4 1.3 5 3.8"/></svg>
+          </span>
+          <span class="nav-label">Clientes</span>
+        </button>
+        <button class="nav-item" data-view="reportes" data-roles="ADMIN,ENCARGADO">
+          <span class="nav-icon" aria-hidden="true">
+            <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 13.5h11M4 11V8M8 11V4.5M12 11V6.5"/></svg>
+          </span>
+          <span class="nav-label">Reportes</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div id="user-avatar" class="user-avatar">US</div>
+          <div class="user-meta">
+            <div id="user-name" class="user-name">—</div>
+            <div id="user-role" class="user-role-pill">—</div>
+          </div>
+        </div>
+        <button id="btn-logout" class="btn btn-sidebar-logout btn-sm" title="Cerrar sesión">
+          Salir
+        </button>
+      </div>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <div class="main-area">
+      <!-- Barra Superior de KPIs (Metro Tiles) -->
+      <header class="topbar">
+        <div class="kpi-strip" id="kpi-strip">
+          <div class="kpi-card kpi-pending" data-kpi-filter="PENDIENTE" title="Ver pedidos pendientes">
+            <span class="kpi-label">Pendientes</span>
+            <span id="kpi-pendientes" class="kpi-value">0</span>
+          </div>
+          <div class="kpi-card kpi-prep" data-kpi-filter="EN_PREPARACION" title="Ver pedidos en preparación">
+            <span class="kpi-label">En Preparación</span>
+            <span id="kpi-en-preparacion" class="kpi-value">0</span>
+          </div>
+          <div class="kpi-card kpi-transit" data-kpi-filter="LISTO,EN_CAMINO" title="Ver listos y en camino">
+            <span class="kpi-label">Listos / En Camino</span>
+            <span id="kpi-listos-camino" class="kpi-value">0</span>
+          </div>
+          <div class="kpi-card kpi-done" data-kpi-filter="ENTREGADO" title="Ver entregados">
+            <span class="kpi-label">Entregados Hoy</span>
+            <span id="kpi-entregados-hoy" class="kpi-value">0</span>
+          </div>
+          <div class="kpi-card kpi-sales">
+            <span class="kpi-label">Ventas del Día</span>
+            <span id="kpi-ventas-hoy" class="kpi-value">$0.00</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <span id="live-sync-indicator" class="sync-badge" title="Sincronización automática cada 10s">
+            <span class="sync-dot"></span> En vivo
+          </span>
+          <button id="btn-refresh-now" class="btn btn-ghost btn-sm" title="Actualizar ahora">Actualizar</button>
+          <button id="btn-quick-new" class="btn btn-primary btn-sm" title="Atajo: Alt + N">Nuevo Pedido (Alt+N)</button>
+        </div>
+      </header>
+
+      <!-- Contenedor de Vistas -->
+      <main id="view-container" class="view-container"></main>
+    </div>
+  </div>
+
+  <!-- Modal Global Reutilizable -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="modal-dialog" class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title">—</h3>
+        <button id="modal-close" class="btn-icon" aria-label="Cerrar">Cerrar</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Contenedor Dedicado de Impresión (Ticket 80mm / Comanda) -->
+  <div id="print-root" class="print-root" aria-hidden="true"></div>
+
+  <!-- Contenedor de Notificaciones (Toasts) -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
